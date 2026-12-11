@@ -27,7 +27,7 @@ export function validateTxnId(encoded: string): {
     const reference = unbufferReference(buffer.slice(Config.TIMESTAMP_BYTES));
 
     return { timestamp, reference: reference === "null" ? "" : reference, valid };
-  } catch (error) {
+  } catch {
     return { timestamp: 0, reference: "", valid };
   }
 }

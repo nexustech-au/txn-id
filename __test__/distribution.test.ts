@@ -1,4 +1,3 @@
-import { v4 } from "uuid";
 import { describe, expect, it } from "bun:test";
 
 import { generateTxnId, validateTxnId } from "../dist";
@@ -32,7 +31,7 @@ describe("Distribution Test", () => {
   });
 
   it("should generate a valid transaction ID with UUID reference", () => {
-    const reference = v4();
+    const reference = crypto.randomUUID();
     const txnId = generateTxnId(reference, now);
     const result = validateTxnId(txnId);
 
@@ -82,7 +81,7 @@ describe("Distribution Test", () => {
   it("should return an invalid result when checksum is invalid", () => {
     const reference = "INV123456";
     const txnId = generateTxnId(reference);
-    const modifiedTxnId = txnId.slice(0, -1) + "O";
+    const modifiedTxnId = `${txnId.slice(0, -1)}O`;
     const result = validateTxnId(modifiedTxnId);
 
     console.log({ txnId, result });

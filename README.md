@@ -14,7 +14,12 @@ Reference strings that are longer than 16 bytes (10 characters) are compressed u
 
 ## Installation
 
-Since `txn-id` is designed to be dependency-free, you can import functions directly into your project.
+```sh
+bun add txn-id
+# or: npm install txn-id
+```
+
+`txn-id` has no dependencies. It is an ES module and needs Node 20 or later, or Bun.
 
 ## Usage
 
@@ -23,7 +28,7 @@ Since `txn-id` is designed to be dependency-free, you can import functions direc
 The `generateTxnId` function creates a transaction ID from a given reference string.
 
 ```ts
-import { generateTxnId } from ("txn-id");
+import { generateTxnId } from "txn-id";
 
 // Example reference string
 const reference = "Order12345";
@@ -71,6 +76,18 @@ if (result.valid) {
   - `valid` (boolean): Indicates whether the transaction ID is valid.
   - `timestamp` (number): The extracted timestamp as a Unix timestamp in milliseconds.
   - `reference` (string): The decompressed reference string.
+
+## Development
+
+Development uses [Bun](https://bun.sh) throughout:
+
+```sh
+bun install
+bun run check   # Biome lint and format check, then TypeScript
+bun run fix     # apply Biome's safe fixes and formatting
+bun test        # unit tests, plus the distribution test once dist is built
+bun run build   # bundle to dist with Bun and emit type declarations
+```
 
 ## License
 

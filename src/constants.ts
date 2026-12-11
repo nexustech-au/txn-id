@@ -1,6 +1,6 @@
 const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ".split("");
 const CHAR_MAP: Record<string, number> = Object.fromEntries(
-  CROCKFORD.map((char, index) => [char, index])
+  CROCKFORD.map((char, index) => [char, index]),
 );
 const COMPRESSED_FLAG = 0x80;
 const UUID_BUFFER_LENGTH = 16;

@@ -1,5 +1,5 @@
 {
-  // Type declarations for the published package. esbuild writes the JavaScript.
+  // Type declarations for the published package. Bun bundles the JavaScript.
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": false,
@@ -9,5 +9,5 @@
     "rootDir": "src"
   },
   "include": ["src"],
-  "exclude": ["src/__tests__", "dist", "__test__"]
+  "exclude": ["src/__tests__"]
 }

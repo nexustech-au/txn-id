@@ -36,26 +36,16 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "bun run lint && rm -rf dist && bun esbuild.mjs src/index.ts && tsc -p tsconfig.build.json && bun scripts/dts-extensions.mjs",
-    "build:minify": "bun run lint && rm -rf dist && bun esbuild.mjs --minify src/index.ts && tsc -p tsconfig.build.json && bun scripts/dts-extensions.mjs",
-    "lint": "eslint . --ext .ts && tsc --noEmit",
-    "lint:fix": "eslint . --ext .ts --fix && tsc --noEmit",
-    "test": "ENVIRONMENT=test bun test --coverage",
-    "prepublishOnly": "bun run build && bun run test"
+    "build": "rm -rf dist && bun build src/index.ts --outdir dist --target node --format esm && tsc -p tsconfig.build.json && bun scripts/dts-extensions.ts",
+    "check": "biome check . && tsc --noEmit",
+    "fix": "biome check --write .",
+    "test": "bun test --coverage",
+    "prepublishOnly": "bun run check && bun run build && bun test"
   },
   "devDependencies": {
-    "@types/bun": "latest",
-    "@types/node": "^20.17.9",
-    "@typescript-eslint/eslint-plugin": "^5.62.0",
-    "@typescript-eslint/parser": "^5.62.0",
-    "esbuild": "^0.20.2",
-    "eslint": "^8.57.1",
-    "eslint-config-google": "^0.14.0",
-    "eslint-config-prettier": "^8.10.0",
-    "eslint-plugin-import": "^2.31.0",
-    "eslint-plugin-simple-import-sort": "^10.0.0",
-    "prettier": "^2.8.8",
-    "typescript": "^5.7.2",
-    "uuid": "^11.0.5"
-  }
+    "@biomejs/biome": "^2.6.10",
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "bun@1.4.4"
 }

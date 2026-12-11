@@ -13,6 +13,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": false
   },
-  "include": ["src", "__test__", "scripts"],
-  "exclude": ["dist"]
+  "include": ["src", "scripts"],
+  "exclude": ["dist", "__test__"]
 }

@@ -2,24 +2,47 @@
   "name": "txn-id",
   "version": "1.0.0",
   "description": "Functions to generate and validate compact, unique, and human-readable transaction IDs using a reference string and a timestamp.",
-  "repository": {
-    "type": "git",
-    "url": ""
-  },
-  "scripts": {
-    "build": "bun run lint:fix && rm -rf dist && bun esbuild.mjs ./src/index.ts",
-    "build:minify": "bun run lint:fix && rm -rf dist && bun --minify esbuild.mjs ./src/index.ts ",
-    "lint": "eslint . --ext .ts && tsc --noEmit",
-    "lint:fix": "eslint . --ext .ts --fix && tsc --noEmit",
-    "test": "ENVIRONMENT=test bun test --coverage"
-  },
   "keywords": [
     "financial",
     "transaction",
     "identifier"
   ],
-  "author": "dbryar@gmail.com",
-  "module": "dist/index.js",
+  "homepage": "https://github.com/nexustech-au/txn-id#readme",
+  "bugs": {
+    "url": "https://github.com/nexustech-au/txn-id/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nexustech-au/txn-id.git"
+  },
+  "license": "Apache-2.0",
+  "author": "Nexus Technology (https://nexustech.com.au)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "bun run lint && rm -rf dist && bun esbuild.mjs src/index.ts && tsc -p tsconfig.build.json && bun scripts/dts-extensions.mjs",
+    "build:minify": "bun run lint && rm -rf dist && bun esbuild.mjs --minify src/index.ts && tsc -p tsconfig.build.json && bun scripts/dts-extensions.mjs",
+    "lint": "eslint . --ext .ts && tsc --noEmit",
+    "lint:fix": "eslint . --ext .ts --fix && tsc --noEmit",
+    "test": "ENVIRONMENT=test bun test --coverage",
+    "prepublishOnly": "bun run build && bun run test"
+  },
   "devDependencies": {
     "@types/bun": "latest",
     "@types/node": "^20.17.9",
@@ -34,9 +57,5 @@
     "prettier": "^2.8.8",
     "typescript": "^5.7.2",
     "uuid": "^11.0.5"
-  },
-  "peerDependencies": {
-    "typescript": "^5.0.0"
-  },
-  "type": "module"
+  }
 }

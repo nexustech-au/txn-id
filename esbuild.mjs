@@ -10,9 +10,10 @@ class ESBuild {
       bundle: true,
       sourcemap: isMinified,
       platform: "node",
+      format: "esm",
       target: ["node20"],
       legalComments: "none",
-      minify: !isMinified,
+      minify: isMinified,
       treeShaking: true,
       tsconfig: "tsconfig.json",
     };
@@ -24,7 +25,7 @@ class ESBuild {
     this.esbuild
       .build({
         ...this.config,
-        entryPoints: process.argv.slice(2),
+        entryPoints: process.argv.slice(2).filter((arg) => !arg.startsWith("--")),
         outdir: "dist",
       })
       .then(() => {
@@ -33,6 +34,6 @@ class ESBuild {
   }
 }
 
-console.log("Building...", process.argv.slice(2));
+console.log("Building...", process.argv.slice(2).filter((arg) => !arg.startsWith("--")));
 const bundler = new ESBuild();
 bundler.build();

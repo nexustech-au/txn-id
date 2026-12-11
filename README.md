@@ -89,6 +89,15 @@ bun test        # unit tests, plus the distribution test once dist is built
 bun run build   # bundle to dist with Bun and emit type declarations
 ```
 
+## Releasing
+
+Releases are published from GitHub Actions only, through npm trusted publishing. There is no npm token.
+
+1. Bump `version` in `package.json` and merge it to `main`.
+2. Publish a GitHub release tagged `v<version>`, for example `v1.0.0`.
+3. The Publish workflow checks the tag matches, then lints, builds and tests with Bun, and stages the package on npm.
+4. A maintainer approves the staged version on npmjs.com, under Staged Packages, with 2FA. Only then is it public.
+
 ## License
 
 This project is licensed under the Apache v2 License.

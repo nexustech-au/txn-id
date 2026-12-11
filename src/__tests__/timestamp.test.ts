@@ -1,3 +1,4 @@
+import { describe, expect, test } from "bun:test";
 import { bufferTimestamp, unbufferTimestamp } from "../timestamp";
 
 describe("timestamp encoding/decoding", () => {
@@ -16,7 +17,7 @@ describe("timestamp encoding/decoding", () => {
   });
 
   test("encodes and decodes max 48-bit timestamp", () => {
-    const timestamp = Math.pow(2, 48) - 1;
+    const timestamp = 2 ** 48 - 1;
     const encoded = bufferTimestamp(timestamp);
     const decoded = unbufferTimestamp(encoded);
     expect(decoded).toBe(timestamp);

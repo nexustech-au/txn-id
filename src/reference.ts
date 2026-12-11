@@ -1,4 +1,4 @@
-import { deflateSync, inflateSync } from "zlib";
+import { deflateSync, inflateSync } from "node:zlib";
 
 import { Config } from "./config";
 import { Constants } from "./constants";
@@ -28,14 +28,14 @@ export function bufferReference(reference: string): Uint8Array {
     let compressed = Buffer.from(
       deflateSync(reference, {
         level: Config.COMPRESSION_LEVEL,
-      })
+      }),
     );
     let i = 0;
     while (compressed.length > maxStringBytes && i++ <= dataBytes.length) {
       compressed = Buffer.from(
         deflateSync(reference.slice(0, -i), {
           level: Config.COMPRESSION_LEVEL,
-        })
+        }),
       );
     }
     result = Buffer.alloc(compressed.length + 1);

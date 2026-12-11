@@ -1,5 +1,4 @@
-import { v4 } from "uuid";
-
+import { describe, expect, test } from "bun:test";
 import { generateTxnId } from "../generateTxnId";
 import { validateTxnId } from "../validateTxnId";
 
@@ -22,7 +21,7 @@ describe("validateTxnId", () => {
 
   test("returns invalid for modified checksum", () => {
     const txnId = generateTxnId("REF", Date.now());
-    const modifiedTxnId = txnId.slice(0, -1) + "U";
+    const modifiedTxnId = `${txnId.slice(0, -1)}U`;
 
     const result = validateTxnId(modifiedTxnId);
 
@@ -91,7 +90,7 @@ describe("validateTxnId", () => {
   });
 
   test("handles UUID reference", () => {
-    const reference = v4();
+    const reference = crypto.randomUUID();
     const txnId = generateTxnId(reference);
 
     const result = validateTxnId(txnId);

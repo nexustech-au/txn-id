@@ -1,3 +1,4 @@
+import { describe, expect, test } from "bun:test";
 import { crockfordDecode, crockfordEncode } from "../crockford";
 
 describe("crockford", () => {

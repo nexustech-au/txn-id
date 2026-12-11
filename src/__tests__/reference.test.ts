@@ -1,5 +1,4 @@
-import { v4 } from "uuid";
-
+import { describe, expect, test } from "bun:test";
 import { Constants } from "../constants";
 import { bufferReference, unbufferReference } from "../reference";
 
@@ -15,7 +14,7 @@ describe("bufferReference", () => {
   });
 
   test("converts UUID format correctly", () => {
-    const uuid = v4();
+    const uuid = crypto.randomUUID();
     const result = bufferReference(uuid);
     expect(result.length).toBe(Constants.UUID_BUFFER_LENGTH);
     expect(Buffer.from(result).toString("hex")).toBe(uuid.replace(/-/g, ""));
@@ -56,7 +55,7 @@ describe("unbufferReference", () => {
   });
 
   test("converts valid UUID buffer back to UUID format", () => {
-    const uuid = v4();
+    const uuid = crypto.randomUUID();
     const uuidBuffer = new Uint8Array(Buffer.from(uuid.replace(/-/g, ""), "hex"));
     const result = unbufferReference(uuidBuffer);
     expect(result).toBe(uuid);
